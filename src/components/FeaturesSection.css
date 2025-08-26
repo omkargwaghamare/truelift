@@ -1,0 +1,83 @@
+/* Container for all cards */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 cards per row */
+  gap: 20px; /* space between cards */
+  padding: 20px;
+  margin-left: 300px;
+  margin-right: 300px;
+}
+
+/* Single card styling */
+.card {
+  background: #fff;
+  border: 1px solid #0d0c0c;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.card img {
+  display: block;
+  margin: 10px auto;
+  max-width: 200px;
+  width: 100%;
+  height: auto;
+}
+
+/* Title */
+.card-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+/* Image */
+.card img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+/* Description */
+.card-description {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.4;
+}
+
+.feature-section {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.feature-line {
+  width: 80%;
+  margin: 0 auto 20px;
+  border: none;
+  border-top: 1px solid #ddd;
+}
+
+.feature-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #000;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.feature-title .highlight {
+  color: #1a73e8; /* blue text */
+  
+}
+
+.feature-subtitle {
+  font-size: 1.2rem;
+  color: #666; /* gray */
+  margin-top: 10px;
+  text-align: center;
+}
