@@ -1,0 +1,290 @@
+/* Layout */
+.products-split {
+  display: flex;
+  gap: 2.5rem;
+  align-items: stretch;
+  width: 100%;
+  min-height: 100vh;
+  background: #fff;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+/* LEFT column */
+.products-left {
+  width: 48%;
+  padding: 0 1rem;
+}
+.answer-text {
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #444;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.question-block.active .answer-text {
+  opacity: 1;
+  max-height: 200px; /* enough for 3–4 lines */
+}
+
+/* Each question occupies a tall block so scrolling moves from one to next */
+.question-block {
+  min-height: 20vh;
+  display: flex;
+  flex-direction: column; /* Add this line */
+  justify-content: center; /* Add this line */
+  border-radius: 8px;
+  padding: 1.5rem 0;
+  box-sizing: border-box;
+}
+.answer-text {
+  color: #6b7280;
+  font-size: clamp(0.9rem, 1.8vw, 1.15rem);
+  line-height: 1.5;
+  margin: 1rem 0 0 4.5rem; /* Adjust this value as needed for alignment */
+  max-width: 650px;
+  opacity: 1;
+  transition: opacity 0.5s ease-in-out;
+}
+
+/* question content styling */
+.question {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  max-width: 720px;
+  margin-left: 0.5rem;
+}
+
+.question-number {
+  color: #9aa6b2;
+  font-weight: 700;
+  font-family: monospace;
+  font-size: 0.95rem;
+  min-width: 44px;
+  text-align: left;
+}
+
+.question-text {
+  color: #6b7280;
+  font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+  line-height: 1.15;
+  transition: color 0.36s cubic-bezier(0.2, 0.9, 0.2, 1),
+    transform 0.36s cubic-bezier(0.2, 0.9, 0.2, 1), font-weight 0.36s;
+  font-weight: 500;
+}
+
+/* Active (in-view) styling */
+.question-block.active .question-text {
+  color: #0f172a;
+  font-weight: 700;
+  transform: translateX(-8px);
+}
+
+/* RIGHT column */
+.products-right {
+  width: 52%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* image-stage stays sticky so image remains visible while left scrolls */
+.image-stage {
+  position: sticky;
+  top: 110px; /* adjust depending on header height */
+  height: calc(100vh - 140px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Images stacked absolutely to allow crossfade */
+.product-image {
+  position: absolute;
+  max-width: 85%;
+  max-height: 85%;
+  object-fit: contain;
+  transform: translateY(20px) scale(0.98) rotate(-0.5deg);
+  opacity: 0;
+  filter: blur(6px) saturate(0.95) brightness(0.92);
+  transition: opacity 700ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    transform 700ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    filter 700ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  will-change: opacity, transform;
+  pointer-events: none;
+}
+
+/* Visible image */
+.product-image.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1) rotate(0);
+  filter: none;
+  z-index: 2;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 900px) {
+  .products-split {
+    flex-direction: column;
+    padding: 1rem;
+  }
+  .products-left,
+  .products-right {
+    width: 100%;
+  }
+  .image-stage {
+    position: relative;
+    top: 0;
+    margin-bottom: 2rem;
+    height: auto;
+  }
+  .question-block {
+    min-height: 35vh;
+  }
+}
+
+/* === FAQ Section Styles === */
+.faq-section {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 60px; /* Space between header and list */
+  padding: 80px 20px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 40px auto;
+  font-family: sans-serif; /* Use a common sans-serif font */
+}
+
+.faq-header {
+  flex: 1;
+  max-width: 350px;
+}
+
+.faq-header h2 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 15px;
+  color: #1a1a1a;
+}
+
+.faq-header .faq-highlight {
+  color: #007bff; /* A standard blue color */
+}
+
+.faq-header p {
+  font-size: 1rem;
+  color: #6c757d; /* A muted gray color for the subtext */
+}
+
+.faq-list {
+  flex: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* Space between each question item */
+  max-width: 650px;
+}
+
+.faq-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid #e9ecef; /* Light gray border */
+  padding: 18px 25px;
+  border-radius: 12px;
+  background-color: #fff;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.faq-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.faq-plus {
+  font-size: 1.75rem;
+  font-weight: 300;
+  color: #343a40;
+}
+
+.faq-question {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #212529;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 992px) {
+  .faq-section {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .faq-header {
+    max-width: 100%;
+  }
+}
+/* Add or replace these styles in Products.css */
+
+/* We need a wrapper to hold the border and background */
+.faq-item-wrapper {
+    background-color: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    overflow: hidden; /* Crucial for the expand/collapse animation */
+    transition: box-shadow 0.2s ease-in-out;
+}
+
+.faq-item-wrapper:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* MODIFIED: Remove border/bg from the item itself */
+.faq-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 25px;
+  cursor: pointer;
+  /* border, border-radius, and background-color are now on the wrapper */
+}
+
+/* MODIFIED: Change the plus/minus icon style */
+.faq-plus {
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: #007bff; /* Make the icon blue to draw attention */
+  min-width: 20px;
+  text-align: center;
+}
+
+/* NEW: Styles for the answer's animation wrapper */
+.faq-answer-wrapper {
+  max-height: 0; /* Hidden by default */
+  overflow: hidden;
+  transition: max-height 0.35s ease-in-out; /* Smooth transition */
+}
+
+.faq-answer-wrapper.open {
+  max-height: 200px; /* Animate to this height when open */
+}
+
+/* NEW: Styles for the answer text itself */
+.faq-answer {
+  padding: 0px 25px 20px 70px; /* Aligns text with question, accounting for the icon */
+  margin: 0;
+  font-size: 0.95rem;
+  color: #6c757d;
+  line-height: 1.6;
+}

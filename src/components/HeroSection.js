@@ -3,30 +3,53 @@ import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import "./HeroSection.css";
 
-function HeroSection() {
-  // Words to rotate
-  const offlineWords = ["Online","Offline", "Social","Ecom","Qcom"];
-  const ecommerceWords = ["Online", "Offline", "Ecom","Qcom"];
-
+/**
+ * Props:
+ * - heroVariant: "rotating" | "static"
+ * - offlineWords: string[]
+ * - ecommerceWords: string[]
+ * - offlineInterval: number (ms)
+ * - ecommerceInterval: number (ms)
+ * - title: string (for static variant)
+ * - subtitle: string
+ * - buttonText: string
+ * - showButton: boolean
+ */
+function HeroSection({
+  heroVariant = "rotating",
+  offlineWords = ["Online", "Offline", "Social", "Ecom", "Qcom"],
+  ecommerceWords = ["Online", "Offline", "Ecom", "Qcom"],
+  offlineInterval = 8000,
+  ecommerceInterval = 2000,
+  title,
+  subtitle = "Confidently measure what truly works — across all channels.",
+  buttonText = "Book a Demo",
+  showButton = true,
+}) {
   const [offlineIndex, setOfflineIndex] = useState(0);
   const [ecomIndex, setEcomIndex] = useState(0);
 
-  // Rotate both offline & ecommerce words every 2s
+  // Rotate words only when variant is "rotating"
   useEffect(() => {
-    const interval = setInterval(() => {
-    //   setOfflineIndex((prev) => (prev + 1) % offlineWords.length);
-      setEcomIndex((prev) => (prev + 1) % ecommerceWords.length);
-    }, 2000);
+    if (heroVariant !== "rotating") return;
 
-    return () => clearInterval(interval);
-  }, [ecommerceWords.length]);
-  useEffect(() => {
-    const interval = setInterval(() => {
+    const id = setInterval(() => {
       setOfflineIndex((prev) => (prev + 1) % offlineWords.length);
-    }, 8000);
+    }, offlineInterval);
 
-    return () => clearInterval(interval);
-  }, [offlineWords.length]);
+    return () => clearInterval(id);
+  }, [heroVariant, offlineWords.length, offlineInterval]);
+
+  useEffect(() => {
+    if (heroVariant !== "rotating") return;
+
+    const id = setInterval(() => {
+      setEcomIndex((prev) => (prev + 1) % ecommerceWords.length);
+    }, ecommerceInterval);
+
+    return () => clearInterval(id);
+  }, [heroVariant, ecommerceWords.length, ecommerceInterval]);
+
   return (
     <motion.section
       initial={{ opacity: 0, y: -20 }}
@@ -34,37 +57,39 @@ function HeroSection() {
       transition={{ duration: 0.5 }}
       className="hero-section"
     >
-      <h1 className="hero-title">
-        Marketing impact of{" "}
-        <motion.span
-          key={offlineIndex} // ensures re-render when word changes
-          className="highlight"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          {offlineWords[offlineIndex]}
-        </motion.span>
-        Ads on{" "}
-        <motion.span
-          key={ecomIndex}
-          className="highlight"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          {ecommerceWords[ecomIndex]}
-        </motion.span>
-        sales unclear?
-        <br />
-        Shift to
-        <span className="highlight"> Truefit's</span>
-         Incrementality Standard.
-      </h1>
-      <h6 className="hero-subtitle">
-        Confidently measure what truly works — across all channels.
-      </h6>
-      <button className="hero-button">Book a Demo</button>
+      {heroVariant === "rotating" ? (
+        <h1 className="hero-title">
+          Marketing impact of{" "}
+          <motion.span
+            key={`off-${offlineIndex}`}
+            className="highlight"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            {offlineWords[offlineIndex]}
+          </motion.span>
+          Ads on{" "}
+          <motion.span
+            key={`ecom-${ecomIndex}`}
+            className="highlight"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            {ecommerceWords[ecomIndex]}
+          </motion.span>
+          sales unclear?
+          <br />
+          Shift to<span className="highlight"> Truefit&apos;s</span> Incrementality Standard.
+        </h1>
+      ) : (
+        <h1 className="hero-title">{title}</h1>
+      )}
+
+      {subtitle && <h6 className="hero-subtitle">{subtitle}</h6>}
+
+      {showButton && <button className="hero-button">{buttonText}</button>}
     </motion.section>
   );
 }

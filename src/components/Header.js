@@ -1,5 +1,6 @@
 import React from "react";
-import "./Header.css"; // import styles
+import { NavLink } from "react-router-dom";
+import "./Header.css";
 
 function Header() {
   return (
@@ -10,16 +11,25 @@ function Header() {
           src="https://truelift.ai/assets/truelift-logo-CcTChomi.png"
           alt="Truelift Logo"
         />
-        <span></span>
       </div>
 
       {/* Navigation */}
       <nav className="nav">
         <ul>
-          <li className="active">Home</li>
-          <li>Product</li>
-          <li>About Us</li>
-          <li>Resources</li>
+          <li>
+            <NavLink to="/" end>
+              Home
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/products">Product</NavLink>
+          </li>
+          <li>
+            <NavLink to="/about">About Us</NavLink>
+          </li>
+          <li>
+            <NavLink to="/resources">Resources</NavLink>
+          </li>
         </ul>
       </nav>
 

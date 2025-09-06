@@ -1,0 +1,117 @@
+/* General page and section styling */
+.resources-page {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  padding: 50px 20px;
+  background-color: #f8f9fa;
+  color: #343a40;
+}
+
+.resources-section {
+  max-width: 1200px;
+  margin: 0 auto 60px auto;
+}
+
+.section-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: #212529;
+  border-bottom: 2px solid #e9ecef;
+  padding-bottom: 10px;
+}
+
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+/* Updated Card Styles for Vertical Layout */
+.resource-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column; /* Stack children vertically */
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.resource-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Image Wrapper (Top Half) */
+.card-image-wrapper {
+  width: 100%;
+  height: 200px;
+  background-color: #e9ecef;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures the image covers the area nicely */
+}
+
+.image-icon {
+  color: #adb5bd; /* Style for the placeholder icon */
+}
+
+/* Text Content (Bottom Half) */
+.text-content {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* Allows this section to fill the remaining card space */
+}
+
+.text-content h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0 0 10px 0;
+  color: #212529;
+}
+
+.text-content p {
+  font-size: 0.95rem;
+  color: #6c757d;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.text-content p:last-of-type {
+  flex-grow: 1; /* Pushes the link to the bottom */
+}
+
+.text-content small {
+  font-size: 0.8rem;
+  color: #adb5bd;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.text-content p strong {
+  color: #495057;
+  font-weight: 600;
+}
+
+.read-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #007bff;
+  font-weight: 600;
+  margin-top: auto; /* Aligns the link to the very bottom */
+  padding-top: 10px;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
